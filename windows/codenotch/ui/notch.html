@@ -1553,6 +1553,7 @@ function accountLine(a){
 }
 function providers(){
   const list=claudeCells();
+  if(agSnap.status!=='absent') list.push({id:'gemini',base:'gemini',name:'Antigravity',glyph:'Ag',snap:agSnap});
   if(codexSnap.status!=='absent') list.push({id:'codex',base:'codex',name:'Codex',glyph:'Cx',snap:codexSnap});
   if(glmSnap.status!=='absent') list.push({id:'glm',base:'glm',name:'z.ai',glyph:'Z.ai',snap:glmSnap});
   if(deepseekSnap.status!=='absent') list.push({id:'deepseek',base:'deepseek',name:'DeepSeek Harness',glyph:'DS',snap:deepseekSnap});
@@ -1561,7 +1562,6 @@ function providers(){
   if(cursorSnap.status!=='absent') list.push({id:'cursor',base:'cursor',name:'Cursor',glyph:'Cu',snap:cursorSnap});
   if(grokSnap.status!=='absent') list.push({id:'grok',base:'grok',name:'Grok',glyph:'Gk',snap:grokSnap});
   if(copilotSnap.status!=='absent') list.push({id:'copilot',base:'copilot',name:'GitHub Copilot',glyph:'Cp',snap:copilotSnap});
-  if(agSnap.status!=='absent') list.push({id:'gemini',base:'gemini',name:'Antigravity',glyph:'Ag',snap:agSnap});
   if(qoderSnap.status!=='absent') list.push({id:'qoder',base:'qoder',name:'Qoder',glyph:'Q',snap:qoderSnap});
   if(mistralSnap.status!=='absent'&&headlineOf(mistralSnap,'mistral')) list.push({id:'mistral',base:'mistral',name:'Mistral',glyph:'M',snap:mistralSnap});
   if(workbuddySnap.status!=='absent'&&headlineOf(workbuddySnap,'workbuddy')) list.push({id:'workbuddy',base:'workbuddy',name:'WorkBuddy',glyph:'Wb',snap:workbuddySnap});

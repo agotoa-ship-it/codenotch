@@ -2091,7 +2091,7 @@ pub fn provider_label(id: &str) -> &'static str {
 }
 
 /// Every provider the tray menu can offer, in the order the notch shows them.
-pub const TRAY_PROVIDER_IDS: [&str; 13] = ["claude", "codex", "glm", "opencode", "commandcode", "cursor", "grok", "copilot", "gemini", "deepseek", "qoder", "mistral", "workbuddy"];
+pub const TRAY_PROVIDER_IDS: [&str; 13] = ["claude", "gemini", "codex", "glm", "opencode", "commandcode", "cursor", "grok", "copilot", "deepseek", "qoder", "mistral", "workbuddy"];
 
 /// Keeps the tray menu current. macOS rebuilds its menu as it opens; Tauri has no such hook, so it
 /// is rebuilt whenever a reading changes, and once a minute besides — otherwise "Resets in 12 min"

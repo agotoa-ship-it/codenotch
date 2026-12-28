@@ -140,7 +140,7 @@ pub fn set_taskbar_options(app: AppHandle, mode: String) -> Result<Options, Stri
 }
 
 /// The notch's `providers()`, after its Claude accounts.
-const NOTCH_ORDER: [&str; 12] = ["codex", "glm", "deepseek", "opencode", "commandcode", "cursor", "grok", "copilot", "gemini", "qoder", "mistral", "workbuddy"];
+const NOTCH_ORDER: [&str; 12] = ["gemini", "codex", "glm", "deepseek", "opencode", "commandcode", "cursor", "grok", "copilot", "qoder", "mistral", "workbuddy"];
 
 #[derive(Serialize)]
 pub struct Item { pub(crate) id: String, pub(crate) name: String, pub(crate) provider: String, pub(crate) headline_id: Option<String>, pub(crate) work_state: String, pub(crate) snapshot: UsageSnapshot }
