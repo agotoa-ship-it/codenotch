@@ -579,12 +579,30 @@ pub fn read_quota_with(agy: &Path) -> Result<Vec<LimitWindow>, String> {
     let dir = crate::config::config_path().with_file_name("quota-work");
     std::fs::create_dir_all(&dir).map_err(|e| format!("Cannot create CLI working directory: {e}"))?;
     let output = run_cmd_conpty(agy, &["--sandbox", "--print-timeout", "30s", "--print", "/usage"], Some(&dir), Duration::from_secs(70))?;
-    parse_quota(&output)
+    parse_quota(&output).map(gemini_only)
+}
+
+/// Only Gemini's own limits are shown: the ring, the card and the tray all read what is kept here.
+/// A reply with no Gemini lane is left as it came rather than emptied.
+fn gemini_only(windows: Vec<LimitWindow>) -> Vec<LimitWindow> {
+    let is_gemini = |w: &LimitWindow| w.group.as_deref() == Some("Gemini Models");
+    if !windows.iter().any(is_gemini) {
+        return windows;
+    }
+    windows.into_iter().filter(is_gemini).collect()
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_the_gemini_lanes_are_kept() {
+        let text = "Gemini Models\tWeekly Limit Remaining\t82%\t2027-01-02T06:42:44Z\nGemini Models\tFive Hour Limit Remaining\t93%\t2026-12-28T13:10:44Z\nClaude and GPT models\tWeekly Limit Remaining\t100%\t\nClaude and GPT models\tFive Hour Limit Remaining\t100%\t\n";
+        let kept = gemini_only(parse_quota(text).unwrap());
+        assert_eq!(kept.len(), 2);
+        assert!(kept.iter().all(|w| w.group.as_deref() == Some("Gemini Models")));
+    }
 
     #[test]
     fn unknown_cli_lane_durations_are_not_guessed() {
