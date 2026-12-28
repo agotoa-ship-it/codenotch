@@ -695,7 +695,9 @@ function applyEdge(e){
   // The window changes shape with the edge, and so does the width the zoom correction measures against
   reportDpr();
   // The pill changes shape, so both the hot rectangles and the card's anchor have to be measured again
-  if(card&&card.classList.contains('show')) placeCard();
+  // Whatever was still moving was moving along the old edge
+  clearTimeout(swapTimer); clearTimeout(enterTimer); card.classList.remove('enter','leaving','closing'); dropBlob();
+  if(card&&card.classList.contains('show')) renderCard();
   reportHot();
 }
 let uiLang='en';
@@ -1848,6 +1850,9 @@ async function signInClaude(){
 // CLAUDE_AUTH_ACTIONS_END
 function renderCard(){
   const c=document.getElementById('card');
+  if(c.classList.contains('leaving')) return; // the swap under way draws it once the old words are gone
+  // Fresh elements start their fade over, so a reading that lands during it picks up where it was
+  if(c.classList.contains('enter')) c.style.setProperty('--wait',(enterAt-performance.now())+'ms');
   const p=providers().find(x=>x.id===hoverId)||providers()[0];
   const snap=p.snap;
   const headIcon=glyphHtml(p,true);
@@ -1979,17 +1984,17 @@ function drawBlob(){
   tail.style.top=from+'px'; tail.style.height=Math.max(0,to-from)+'px';
 }
 // The words come in once the shape has all but arrived
-let enterTimer=null, swapTimer=null;
+let enterTimer=null, swapTimer=null, enterAt=0;
 function enterCard(wait){
   clearTimeout(enterTimer); card.classList.remove('leaving','closing','enter');
   void card.offsetWidth; // so the same animation starts over
-  card.style.setProperty('--wait',wait+'ms'); card.classList.add('enter');
+  enterAt=performance.now()+wait; card.style.setProperty('--wait',wait+'ms'); card.classList.add('enter');
   enterTimer=setTimeout(()=>card.classList.remove('enter'),wait+400);
 }
 // Over to another ring: the words go, then the shape slides across with the next ones
 function swapCard(){
   card.classList.add('leaving'); clearTimeout(swapTimer);
-  swapTimer=setTimeout(()=>{ if(!card.classList.contains('show')) return; renderCard(); enterCard(140); armWatchdog(); },still()?0:60);
+  swapTimer=setTimeout(()=>{ if(!card.classList.contains('show')) return; card.classList.remove('leaving'); renderCard(); enterCard(140); armWatchdog(); },still()?0:60);
 }
 function placeCard(){
   if(CARD_ONLY){ placeTaskbarCard(); return; }
