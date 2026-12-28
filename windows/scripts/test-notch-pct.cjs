@@ -38,8 +38,8 @@ assert.equal(ctx.usedCopy({used:0.13}),'87% left · 13% Used');
 assert.equal(ctx.usedCopy({used:0.134,derived:true}),'87% left · ~13% Used');
 ctx.showRemaining=false;
 // Both rings and the card bar draw the metered share, clamped to what a meter can draw; colours stay on what was spent.
-for(const needle of ['meteredFraction(h.used,showRemaining)','meteredFraction(wk.used,showRemaining)']) assert.ok(html.includes(needle),needle);
-assert.equal((html.match(/meteredFraction\(/g)||[]).length,3);
+for(const needle of ['meteredFraction(h.used,showRemaining)','meteredFraction(wk.used,showRemaining)','meteredFraction(w.used,showRemaining)']) assert.ok(html.includes(needle),needle);
+assert.equal((html.match(/meteredFraction\(/g)||[]).length,4);
 // Every language's remaining-first card line, run from the table itself so a missing or misordered entry fails here.
 // From the table through the end of ui(), the first line after it that closes a top-level block
 const uiStart=html.indexOf('const UI={'), uiFnAt=html.indexOf('\nfunction ui(){',uiStart);
